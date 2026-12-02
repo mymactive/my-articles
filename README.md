@@ -72,8 +72,8 @@ Ruby、Bundler、Danger のセットアップは不要です。
 依存関係は検証したバージョンを固定しています。Zenn CLI はマイナーバージョンでも互換性が変わる場合があるため、更新後の確認が必要です。
 
 textlint 15.8.0 が指定する glob 13 系には、[キャンセル後も探索を続ける問題](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)と、推移依存 minimatch の[パターン処理によるリソース消費問題](https://github.com/advisories/GHSA-g3hv-75wg-m249)が残っています。
-このため `package.json` の `overrides` で、textlint 配下の glob だけを修正版の 14.0.3 に固定しています。
-上流の textlint が glob 14.0.2 以上・minimatch 11.0.1 以上を解決できるようになったら、この override を外して lockfile を更新します。
+このため `package.json` の `overrides` で、textlint 配下の glob だけを修正版の 14.0.6 に固定しています。glob の [ignore パターンのリソース消費問題](https://github.com/advisories/GHSA-qxr8-q827-836c)を修正し、lockfile では [minimatch のパターン処理](https://github.com/advisories/GHSA-cf2h-pxjq-68xw)と[キャッシュ](https://github.com/advisories/GHSA-hqmv-qgp3-jx75)の問題を修正した 11.0.10 を解決します。
+textlint が上流の依存だけで glob 14.0.6 以上および minimatch 11.0.8 以上の影響を受けない版を解決でき、監査と既存の検証を通過したら、この override を外します。
 変更時は `npm audit` と既存テストに加え、全記事・本の lint 対象と指摘内容が意図せず変わらないことを確認してください。
 
 - [Zenn CLI の使い方](https://zenn.dev/zenn/articles/zenn-cli-guide)
